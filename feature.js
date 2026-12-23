@@ -1,0 +1,17 @@
+/* Print yours: names, date and wrapper colour appear on a photo of Dantte's real wrapped chocolates, matching angle and print colour. */
+window.FEATURE = (() => {
+ const W = { peach: ['Peach', 'مشمشي', '#f3b68b', 'none', '#5a2b18'], cream: ['Cream', 'كريمي', '#efe4cc', '#efe3cc', '#5b4525'], green: ['Sage', 'أخضر هادئ', '#b9c9ac', '#b4cba4', '#2f4329'], blue: ['Baby blue', 'أزرق فاتح', '#a9cbe4', '#a3cdec', '#1f3f5c'], navy: ['Navy', 'كحلي', '#1c2b52', '#22366e', '#ecc984'] };
+ const E = { wedding: ['Wedding', 'زفاف', ['Issa & Dana', 'عيسى ودانة'], ['for celebrating with us', 'شكرًا لمشاركتنا فرحتنا']], baby: ['New baby', 'مولود جديد', ['Yassin', 'ياسين'], ['welcome to the world', 'نوّرت الدنيا']], grad: ['Graduation', 'تخرج', ['Malak', 'ملك'], ['she did it', 'مبروك التخرج']], corp: ['Company', 'شركة', ['Your logo', 'شعارك'], ['with our thanks', 'مع خالص الشكر']] };
+ const fm = v => v ? v.split('-').reverse().join(' . ') : '';
+ return KIT.feat({
+  st: { occ: 'wedding', wrap: 'peach', pcs: 100, txt: '', date: '' },
+  head: [['Print yours', 'صمّم قطعتك'], ['Type a name. <em>See it wrapped.</em>', 'اكتب الاسم <em>وشاهده على القطعة.</em>'], ['A photo of chocolates we really made. Change the words and the wrapper and it becomes yours.', 'صورة لشوكولاتة صنعناها فعلًا. غيّر الكلمات والغلاف لتصبح لك.']],
+  html: k => `<div class="k-g dn-g"><div class="dn-s k-st" id="dnS"><img src="media/choc.jpg" alt="${k.tx(['Wrapped chocolates by Dantte', 'شوكولاتة مغلفة من دانتي'])}"><img class="dn-o" src="media/choc-n.jpg" alt=""><i class="dn-c" id="dnC"></i><div class="dn-t"><small id="dnK"></small><b id="dnN"></b><span id="dnD" dir="ltr"></span></div></div>
+   <div class="k-card">${k.lab(['Occasion', 'المناسبة'])}${k.seg('occ', Object.entries(E))}<label><span>${k.tx(['Text on the chocolate', 'النص على الشوكولاتة'])}</span><input id="dnI" maxlength="22" placeholder="${k.tx(E[k.st.occ][2])}"></label><label><span>${k.tx(['Date (optional)', 'التاريخ (اختياري)'])}</span><input id="dnY" type="date"></label>
+   ${k.lab(['Wrapper', 'الغلاف'])}${k.sw('wrap', Object.entries(W).map(([a, b]) => [a, b, b[2]]))}<div class="k-row"><span>${k.tx(['Pieces', 'عدد القطع'])}</span>${k.num('pcs', 20, 1000, 20)}</div>${k.form({ day: ['Needed on', 'مطلوب يوم'], def: 4, btn: ['Send me a proof', 'أرسلوا لي النموذج'] })}</div></div>`,
+  draw: k => { const w = W[k.st.wrap], t = k.st.txt || k.tx(E[k.st.occ][2]), n = k.$('#dnN'); k.$('#dnC').style.background = w[3] === 'none' ? 'transparent' : w[3]; k.$('#dnS').style.setProperty('--ink', w[4]); k.$('#dnS').classList.toggle('dk', k.st.wrap === 'navy'); k.$('#dnS').classList.toggle('nat', k.st.wrap === 'peach'); n.textContent = t; n.style.setProperty('--n', Math.max(8, t.length)); k.$('#dnK').textContent = k.tx(E[k.st.occ][3]); k.$('#dnD').textContent = fm(k.st.date) || '12 . 04 . 2027'; k.$('#dnI').placeholder = k.tx(E[k.st.occ][2]); },
+  bind: k => { k.$('#dnI').value = k.st.txt; k.$('#dnY').value = k.st.date; k.$('#dnI').oninput = e => { k.st.txt = e.target.value; k.draw(); }; k.$('#dnY').oninput = e => { k.st.date = e.target.value; k.draw(); }; },
+  rec: k => ({ services: [k.st.occ], pieces: k.st.pcs, names: k.$('#dnN').textContent, wrap: k.st.wrap }),
+  msg: k => k.tx([`${E[k.st.occ][0]}: "${k.$('#dnN').textContent}", ${k.st.pcs} pieces, ${W[k.st.wrap][0]} wrapper`, `${E[k.st.occ][1]}: "${k.$('#dnN').textContent}"، ${k.st.pcs} قطعة، غلاف ${W[k.st.wrap][1]}`])
+ });
+})();
