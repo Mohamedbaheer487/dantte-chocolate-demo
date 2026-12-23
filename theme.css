@@ -1,0 +1,14 @@
+/* Dantte - their navy box, gold foil, warm cocoa and a peach wrapper */
+:root{--scheme:dark;--bg:#101a36;--bg2:#15214a;--card:#1a2750;--line:rgba(236,201,132,.15);--line2:rgba(236,201,132,.32);--tx:#fdf4e3;--tx2:#dcd6cf;--mut:#a9adc0;--acc:#e6bd72;--acc2:#edcb8c;--accTx:#1c1405;--btn:#e8c07a;--in:#121d3e;--glow:rgba(230,189,114,.1);--disp:'Gloock',serif;--dispAr:'Lemonada',sans-serif;--dispW:400;--r:20px;--rb:999px;--bqShade:rgba(20,8,2,.42)}
+html[lang=en] h1,html[lang=en] h2{letter-spacing:-.02em;line-height:1.02}html[lang=ar] h1,html[lang=ar] h2{line-height:1.55;font-size:calc(1em*1)}html[lang=ar] .hero h1{font-size:clamp(32px,4.6vw,66px)}html[lang=ar] .head h2,html[lang=ar] .book-copy h2{font-size:clamp(25px,3.1vw,44px)}
+.marquee{background:#f3b68b;border:0}.mq div{color:#3a1709;font-family:var(--disp);font-size:20px;text-transform:none;letter-spacing:0}html[lang=ar] .mq div{font-family:var(--dispAr);font-size:15px}.mq i{color:#8c3f1d}
+#works{background:#2a120a}#gallery{background:#f8ecdc;--tx:#22130c;--tx2:#54382b;--mut:#80604f;--acc2:#9a5a20;--line:rgba(60,20,5,.12);color:#22130c}
+.dn-g{grid-template-columns:1fr 1fr}.dn-s{aspect-ratio:.9;container-type:inline-size;position:sticky;top:90px}
+.dn-c{position:absolute;inset:0;mix-blend-mode:multiply;-webkit-mask:url(media/choc-mask.png) center/100% 100%;mask:url(media/choc-mask.png) center/100% 100%;transition:background .4s}
+.dn-o{position:absolute;inset:0;opacity:0;transition:opacity .4s}.dn-s:not(.nat) .dn-o{opacity:1}
+.dn-t{position:absolute;left:9%;top:53%;width:64%;height:27%;transform:rotate(3.2deg) skewX(-3deg);display:grid;align-content:end;justify-items:center;text-align:center;color:var(--ink);transition:color .4s;mix-blend-mode:multiply;z-index:2}.dk .dn-t{mix-blend-mode:normal}
+.dn-t small{font:600 2.1cqw/1.3 'Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase}html[lang=ar] .dn-t small{font:500 2.7cqw/1.6 'Aref Ruqaa',serif;letter-spacing:0}
+.dn-t b{font:400 clamp(16px,calc(76cqw/var(--n,10)),9cqw)/1.25 'Mrs Saint Delafield',cursive;white-space:nowrap}html[lang=ar] .dn-t b{font:700 clamp(16px,calc(64cqw/var(--n,10)),7cqw)/1.6 'Aref Ruqaa',serif}
+.dn-t span{font:600 2.7cqw/1.4 'Cormorant Garamond',serif;letter-spacing:.1em}
+@media (max-width:1000px){.dn-g{grid-template-columns:1fr}.dn-s{position:relative;top:0}}
+@media (max-width:600px){.dn-s{margin:0 -18px;border-radius:0}}
